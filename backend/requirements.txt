@@ -1,0 +1,5 @@
+Flask==3.1.2
+requests==2.32.5
+gunicorn==21.2.0
+flask-limiter==3.8.0
+ddgs>=0.5.0

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>TrustLens</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0b0f14;
+            color: #e6edf3;
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #4cc9f0;
+        }
+
+        input {
+            width: 70%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            padding: 12px 18px;
+            font-size: 16px;
+            margin-left: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            border: none;
+            background: #4cc9f0;
+            color: black;
+        }
+
+        pre {
+            background: #111827;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .note {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔍 TrustLens</h1>
+    <p>Analyze a company using verified public breach data.</p>
+
+    <input id="domain" placeholder="facebook.com" />
+    <button onclick="analyze()">Analyze</button>
+
+    <div id="output"></div>
+
+    <p class="note">
+        ⚠️ Scores are based only on publicly verified breaches.
+        Absence of data ≠ security guarantee.
+    </p>
+
+    <script>
+        async function analyze() {
+            const domain = document.getElementById("domain").value.trim();
+            if (!domain) return;
+
+            document.getElementById("output").innerHTML = "⏳ Analyzing...";
+
+            try {
+                const res = await fetch(`/analyze/${domain}`);
+                const data = await res.json();
+
+                document.getElementById("output").innerHTML =
+                    "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+            } catch (err) {
+                document.getElementById("output").innerHTML =
+                    "❌ Failed to fetch data.";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "company": "adobe.com",
+    "year": 2013,
+    "breach_count": 1,
+    "data_types": ["emails", "password hints"],
+    "cause": "Weak encryption",
+    "severity": "High"
+  },
+  {
+    "company": "linkedin.com",
+    "year": 2012,
+    "breach_count": 1,
+    "data_types": ["emails", "password hashes"],
+    "cause": "Credential compromise",
+    "severity": "High"
+  },
+  {
+    "company": "example.com",
+    "year": null,
+    "breach_count": 0,
+    "data_types": [],
+    "cause": null,
+    "severity": "None"
+  }
+]
